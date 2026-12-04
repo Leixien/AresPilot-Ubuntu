@@ -119,6 +119,8 @@ device reached with adb** and AresPilot drives that device: Waydroid, an Android
 a phone on USB. Screenshots come from `adb screencap`; taps, drags and the mouse wheel are
 injected through the [scrcpy](https://github.com/Genymobile/scrcpy) server (no root).
 
+🇮🇹 Guida passo passo in italiano: [docs/guida-ubuntu.md](docs/guida-ubuntu.md).
+
 > [!NOTE]
 > The Linux backend is new. Its capture and input code is covered by automated tests against
 > a simulated device, but it has **not yet been run against the real game**. The templates
