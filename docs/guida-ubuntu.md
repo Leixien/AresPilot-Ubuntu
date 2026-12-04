@@ -26,43 +26,35 @@ Il dispositivo Android può essere:
 - Un dispositivo Android con Clash of Clans installato.
 - Il gioco impostato in **inglese** (*Settings → Language*): AresPilot legge i testi in inglese.
 
-## 1. Installa i programmi necessari
+## 1. Installa AresPilot
 
-Apri il Terminale (`Ctrl+Alt+T`) ed esegui:
+Apri il Terminale (`Ctrl+Alt+T`) e scarica il pacchetto (136 MB):
+
+```bash
+wget https://github.com/Leixien/AresPilot-Ubuntu/releases/download/v1.2.2-ubuntu.1/arespilot_1.2.2_amd64.deb
+```
+
+In alternativa scaricalo dal browser, dalla pagina
+[Releases](https://github.com/Leixien/AresPilot-Ubuntu/releases), e apri il Terminale nella
+cartella dove l'hai salvato.
+
+Poi installalo:
 
 ```bash
 sudo apt update
 ```
 
 ```bash
-sudo apt install git adb tesseract-ocr python3-venv libxcb-cursor0
+sudo apt install ./arespilot_1.2.2_amd64.deb
 ```
 
-## 2. Scarica AresPilot
+Il secondo comando installa anche i programmi di cui AresPilot ha bisogno (`adb` per parlare
+con il dispositivo e `tesseract-ocr` per leggere i numeri sullo schermo).
 
-```bash
-git clone https://github.com/Leixien/AresPilot-Ubuntu.git
-```
+Preferisci partire dal codice sorgente? Vai in fondo, a
+[Alternativa: avvio dai sorgenti](#alternativa-avvio-dai-sorgenti).
 
-```bash
-cd AresPilot-Ubuntu
-```
-
-## 3. Prepara l'ambiente Python
-
-Questi comandi vanno dati una volta sola, dentro la cartella `AresPilot-Ubuntu`:
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-.venv/bin/pip install -r requirements.txt
-```
-
-Il secondo comando scarica alcune centinaia di MB: aspetta che finisca.
-
-## 4. Collega il dispositivo Android
+## 2. Collega il dispositivo Android
 
 ### Telefono o tablet (USB)
 
@@ -103,18 +95,18 @@ R58M12345AB     device
 - Se c'è scritto `unauthorized`: guarda lo schermo del telefono e accetta la richiesta.
 - Se la lista è vuota: cambia cavo o porta USB e controlla che il Debug USB sia attivo.
 
-## 5. Avvia AresPilot
+## 3. Avvia AresPilot
 
-Sul dispositivo apri **Clash of Clans** e lascialo in primo piano. Poi, sempre dalla
-cartella `AresPilot-Ubuntu`:
+Sul dispositivo apri **Clash of Clans** e lascialo in primo piano. Poi apri **AresPilot**
+dal menu delle applicazioni di Ubuntu, oppure dal Terminale:
 
 ```bash
-.venv/bin/python main.py
+arespilot
 ```
 
 Al primo avvio accetta l'avviso iniziale.
 
-## 6. Controlla il dispositivo dentro AresPilot
+## 4. Controlla il dispositivo dentro AresPilot
 
 1. Apri la pagina **Settings** e scorri fino a **Game device**.
 2. Seleziona il tuo dispositivo nella lista e premi **Test**.
@@ -141,7 +133,7 @@ waydroid prop set persist.waydroid.width 1920
 waydroid prop set persist.waydroid.height 1080
 ```
 
-## 7. Prepara l'esercito nel gioco
+## 5. Prepara l'esercito nel gioco
 
 | Scelta nella pagina Run | Esercito da portare |
 |---|---|
@@ -151,7 +143,7 @@ waydroid prop set persist.waydroid.height 1080
 | Home Village · **Edrags** | 12 Draghi elettrici |
 | **Builder Base** | Cuccioli di drago in ogni accampamento + Battle Machine o Flying Machine |
 
-## 8. Fai partire il bot
+## 6. Fai partire il bot
 
 Nella pagina **Run**:
 
@@ -164,36 +156,26 @@ Mentre il bot lavora non toccare lo schermo del dispositivo.
 
 ## Le volte successive
 
-Collega il dispositivo, apri il gioco e poi:
+Collega il dispositivo, apri il gioco e avvia **AresPilot** dal menu delle applicazioni.
+
+Per aggiornare, scarica il nuovo `.deb` dalla pagina
+[Releases](https://github.com/Leixien/AresPilot-Ubuntu/releases) e installalo come al punto 1.
+Per disinstallarlo:
 
 ```bash
-cd AresPilot-Ubuntu
-```
-
-```bash
-.venv/bin/python main.py
-```
-
-Per scaricare gli aggiornamenti:
-
-```bash
-git pull
-```
-
-```bash
-.venv/bin/pip install -r requirements.txt
+sudo apt remove arespilot
 ```
 
 ## Se qualcosa non va
 
 | Cosa vedi | Cosa fare |
 |---|---|
-| "No Android device found" | Ripeti il controllo `adb devices` del punto 4. |
+| "No Android device found" | Ripeti il controllo `adb devices` del punto 2. |
 | `Test` dice che lo schermo è in verticale | Il gioco non è in primo piano: aprilo e riprova. |
 | Il log è pieno di `... .png not found` | Controlla che il gioco sia in inglese e che `Test` dica 16:9. Se è tutto giusto, è il limite noto qui sotto. |
 | Il bot non fa lo zoom indietro sul villaggio | Limite noto qui sotto. |
 | Il telefono è rimasto con le bande nere | Premi **Restore device resolution**, oppure usa il comando qui sotto. |
-| "Tesseract not found" | Ripeti il comando `apt install` del punto 1. |
+| "Tesseract not found" | Esegui `sudo apt install tesseract-ocr`. |
 
 Per rimettere a posto lo schermo del telefono a mano:
 
@@ -209,10 +191,43 @@ allo stesso modo. Se il bot non riconosce lo schermo o non fa lo zoom, invia a c
 passato il programma:
 
 - il file di log: `~/.local/share/AresPilot/arespilot.log`
-- uno screenshot del gioco preso dal bot. Con il gioco aperto esegui il comando qui sotto,
-  premi Invio per scattare e `q` + Invio per uscire; le immagini finiscono nella cartella
-  `screens/`. Nello screenshot si vede il nome dell'account.
+- uno screenshot del gioco, preso dal PC con il gioco aperto. Il comando qui sotto lo salva
+  nel file `schermata.png` della cartella in cui ti trovi. Nello screenshot si vede il nome
+  dell'account.
 
 ```bash
-.venv/bin/python tools/grab.py prova
+adb exec-out screencap -p > schermata.png
 ```
+
+## Alternativa: avvio dai sorgenti
+
+Serve solo se non vuoi usare il pacchetto `.deb`, per esempio per modificare il codice.
+Sostituisce i punti 1 e 3; il resto della guida è uguale.
+
+```bash
+sudo apt install git adb tesseract-ocr python3-venv libxcb-cursor0
+```
+
+```bash
+git clone https://github.com/Leixien/AresPilot-Ubuntu.git
+```
+
+```bash
+cd AresPilot-Ubuntu
+```
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+
+Per avviarlo, dalla cartella `AresPilot-Ubuntu`:
+
+```bash
+.venv/bin/python main.py
+```
+
+Per aggiornarlo esegui `git pull` e poi di nuovo il comando `pip install` qui sopra.

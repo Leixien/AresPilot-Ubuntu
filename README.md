@@ -129,7 +129,8 @@ injected through the [scrcpy](https://github.com/Genymobile/scrcpy) server (no r
 
 ### Install
 
-Download `arespilot_<version>_amd64.deb` (Ubuntu 24.04 or newer) and install it:
+Download `arespilot_<version>_amd64.deb` (Ubuntu 24.04 or newer) from the
+[Releases page](https://github.com/Leixien/AresPilot-Ubuntu/releases) and install it:
 
 ```
 sudo apt install ./arespilot_1.2.2_amd64.deb
